@@ -24,6 +24,30 @@
           "value": "本题考察同一个正实数乘子能否把等比数列每一项的分数部分都限制在单位区间的下半区间。Vasilyev 将此限制与整数上取整映射的轨道能否避开特定剩余类联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The first test is n = 0. Zero fractional part is admitted, and a fractional part exactly 1/2 fails the strict upper bound. The witness ξ = 0 is excluded by strict positivity.",
+        "correspondence": {
+          "conclusion": "There exists a single positive ξ whose fractional parts at all the specified indices lie in [0, 1/2), with equality admitted only at the lower endpoint.",
+          "correspondence": "The README’s witness, index, ratio, fractional-part operation and endpoint conditions occur in the same order and with the same scope in wishpool_target_prop.",
+          "definitions": "The source’s fractional-part braces mean the real argument minus its floor. The Lean expression Int.fract is applied to the corresponding real term.",
+          "hypotheses": "The witness is a strictly positive real number. The condition ranges over every natural-number exponent, with the first index equal to zero.",
+          "reviewer": "site-review-4MvH3rgkFqiArC8gP_SIYJhuzTb872XjTuUAUKudfuc",
+          "scope": "The target registers Mahler’s affirmative existence proposition. Vasilyev attributes it to Mahler [13], p. 36, and records it as open in the cited version.",
+          "source_statement": "Vasilyev, arXiv:2611.20344v2, §5.5, p. 26, opening paragraph, defines a Z-number and restates Mahler’s question whether one exists."
+        },
+        "dependencies": "The target imports Mathlib’s order and floor library and the real Archimedean library. It uses the standard real fractional part, multiplication, division, and natural exponentiation.",
+        "domains": "Lean uses ℝ for ξ, the base and the fractional part, and ℕ for n. The exponent set matches the nonnegative integers in the text.",
+        "evidence": {
+          "audit_sha256": "4bc05cca61c0ba51af6f27563919be56ee03c11da8a620edb840f10d7a4076c7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "77c31026f15d0c649d4853883b0e128bf1e15e4bef91cf4fa69f25d26e8c2463"
+        },
+        "nonvacuity": "Positive reals and natural numbers are inhabited. For every finite N, ξ = 2^N meets the first N+1 indexed conditions, with fractional part 1/2 at the next index.",
+        "preparer": "site-publication-68dba77eb72a549af77bcd158b335915bd35c90a",
+        "reviewer": "site-review-4MvH3rgkFqiArC8gP_SIYJhuzTb872XjTuUAUKudfuc",
+        "source_sha256": "11340190c794bd7131886f203640126b5484b7a83088ff99cf9cc2d90b4a226e",
+        "target_digest": "f98ed1ed0d546b1f3a53a746080524406b0b0f62128dff6324533c785050d1b4"
+      },
       "source": {
         "authors": [
           "Kurt Mahler"
@@ -34,7 +58,7 @@
         "revision": "68dba77eb72a549af77bcd158b335915bd35c90a",
         "sha256": "11340190c794bd7131886f203640126b5484b7a83088ff99cf9cc2d90b4a226e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f98ed1ed0d546b1f3a53a746080524406b0b0f62128dff6324533c785050d1b4"
     }
   }

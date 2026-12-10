@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a positive real number $\\xi$ such that",
+      "id": "positive-real-witness",
+      "lean_fragment": "∃ ξ : ℝ, 0 < ξ ∧\n    ∀ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real number $x$, its fractional part is $\\{x\\}=x-\\lfloor x\\rfloor$, where $\\lfloor x\\rfloor$ is the greatest integer at most $x$.",
+      "id": "fractional-part-definition",
+      "lean_fragment": "let f := Int.fract (ξ * ((3 : ℝ) / 2) ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n0\\le \\left\\{\\xi\\left(\\frac{3}{2}\\right)^n\\right\\}<\\frac{1}{2}\n\\qquad\\text{for every } n\\in\\{0,1,2,\\ldots\\}?\n$$",
+      "id": "geometric-progression-every-index",
+      "lean_fragment": "∀ n : ℕ,\n      let f := Int.fract (ξ * ((3 : ℝ) / 2) ^ n)\n      0 ≤ f ∧ f < (1 / 2 : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interval is $[0,\\tfrac{1}{2})$ and the condition includes $n=0$.",
+      "id": "half-open-interval-and-zero-index",
+      "lean_fragment": "∀ n : ℕ,\n      let f := Int.fract (ξ * ((3 : ℝ) / 2) ^ n)\n      0 ≤ f ∧ f < (1 / 2 : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-68dba77eb72a549af77bcd158b335915bd35c90a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the existence question with a single positive real witness, a universal natural-number index starting at zero, and the half-open interval [0, 1/2).",
+      "credit": "Kurt Mahler posed the question in his 1968 article, as credited in Vasilyev’s §5.5 and bibliography [13]. Vasilyev restates the question and establishes its conditional link to a ceiling-map chain tail.",
+      "motivation": "Mahler’s question tests whether one positive real multiplier can keep the fractional parts of an entire geometric progression with ratio 3/2 in the lower half of the unit interval.",
+      "statement": "Does there exist a positive real number $\\xi$ such that\n$$\n0\\le \\left\\{\\xi\\left(\\frac{3}{2}\\right)^n\\right\\}<\\frac{1}{2}\n\\qquad\\text{for every } n\\in\\{0,1,2,\\ldots\\}?\n$$",
+      "title": "Mahler’s Z-number problem"
+    },
+    "zh": {
+      "contribution": "Lean 用同一个正实数见证和含零的自然数全称量词陈述存在问题，并逐项保留含零且不含二分之一的半开区间。",
+      "credit": "Kurt Mahler 于 1968 年提出此问，署名据 Vasilyev 第 5.5 节和参考文献 [13]。Vasilyev 重述问题并证明它与上取整映射的链尾之间的条件关系。",
+      "motivation": "马勒的问题考察能否用同一个正实数乘子，使公比为二分之三的等比数列各项的分数部分都落在单位区间的下半部。",
+      "statement": "是否存在正实数 $\\xi$，使\n$$\n0\\le \\left\\{\\xi\\left(\\frac{3}{2}\\right)^n\\right\\}<\\frac{1}{2}\n\\qquad\\text{对每个 } n\\in\\{0,1,2,\\ldots\\}\\text{ 都成立？}\n$$",
+      "title": "马勒 Z-数存在性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133733-BAAB-MahlerZNumberExistence",
+  "review_scope": {
+    "boundary_cases": "The first test is n = 0. Zero fractional part is admitted, and a fractional part exactly 1/2 fails the strict upper bound. The witness ξ = 0 is excluded by strict positivity.",
+    "correspondence": {
+      "conclusion": "There exists a single positive ξ whose fractional parts at all the specified indices lie in [0, 1/2), with equality admitted only at the lower endpoint.",
+      "correspondence": "The README’s witness, index, ratio, fractional-part operation and endpoint conditions occur in the same order and with the same scope in wishpool_target_prop.",
+      "definitions": "The source’s fractional-part braces mean the real argument minus its floor. The Lean expression Int.fract is applied to the corresponding real term.",
+      "hypotheses": "The witness is a strictly positive real number. The condition ranges over every natural-number exponent, with the first index equal to zero.",
+      "reviewer": "site-review-4MvH3rgkFqiArC8gP_SIYJhuzTb872XjTuUAUKudfuc",
+      "scope": "The target registers Mahler’s affirmative existence proposition. Vasilyev attributes it to Mahler [13], p. 36, and records it as open in the cited version.",
+      "source_statement": "Vasilyev, arXiv:2611.20344v2, §5.5, p. 26, opening paragraph, defines a Z-number and restates Mahler’s question whether one exists."
+    },
+    "dependencies": "The target imports Mathlib’s order and floor library and the real Archimedean library. It uses the standard real fractional part, multiplication, division, and natural exponentiation.",
+    "domains": "Lean uses ℝ for ξ, the base and the fractional part, and ℕ for n. The exponent set matches the nonnegative integers in the text.",
+    "nonvacuity": "Positive reals and natural numbers are inhabited. For every finite N, ξ = 2^N meets the first N+1 indexed conditions, with fractional part 1/2 at the next index.",
+    "preparer": "site-publication-68dba77eb72a549af77bcd158b335915bd35c90a",
+    "reviewer": "site-review-4MvH3rgkFqiArC8gP_SIYJhuzTb872XjTuUAUKudfuc",
+    "source_sha256": "11340190c794bd7131886f203640126b5484b7a83088ff99cf9cc2d90b4a226e",
+    "target_digest": "f98ed1ed0d546b1f3a53a746080524406b0b0f62128dff6324533c785050d1b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kurt Mahler"
+    ],
+    "locator": "Mahler (1968), pp. 313–321, as cited in Vasilyev’s reference [13]. Exact restatement in Vasilyev §5.5, p. 26, opening paragraph.",
+    "path": "README.md",
+    "prior_credit": "Kurt Mahler posed the question in 1968. Vasilyev reports Mahler’s proof of at most one Z-number in each unit interval with integer left endpoint and an upper bound on the number of such intervals containing a Z-number. Vasilyev’s Proposition 5.13 and Corollary 5.14 give a conditional connection to the ceiling map.",
+    "revision": "68dba77eb72a549af77bcd158b335915bd35c90a",
+    "sha256": "11340190c794bd7131886f203640126b5484b7a83088ff99cf9cc2d90b4a226e"
+  },
+  "source_digest": "11340190c794bd7131886f203640126b5484b7a83088ff99cf9cc2d90b4a226e",
+  "sources": {
+    "README.md": {
+      "sha256": "11340190c794bd7131886f203640126b5484b7a83088ff99cf9cc2d90b4a226e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Floor.Ring\nimport Mathlib.Data.Real.Archimedean\n\n/-- Mahler's Z-number existence question, restated in Vasilyev §5.5. -/\ndef wishpool_target_prop : Prop :=\n  ∃ ξ : ℝ, 0 < ξ ∧\n    ∀ n : ℕ,\n      let f := Int.fract (ξ * ((3 : ℝ) / 2) ^ n)\n      0 ≤ f ∧ f < (1 / 2 : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "f98ed1ed0d546b1f3a53a746080524406b0b0f62128dff6324533c785050d1b4"
+  },
+  "target_id": "proposition"
+}

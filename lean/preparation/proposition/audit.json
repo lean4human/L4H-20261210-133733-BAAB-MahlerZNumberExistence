@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Strict positivity excludes ξ = 0, which would otherwise have zero fractional part at every index.",
+      "clause": "positive-real-witness",
+      "conclusion": "The target asserts the existence asked for in prose, with positivity and the orbit condition required of the witness together.",
+      "definitions": "The Lean binder ξ : ℝ has the domain specified by the source. The predicate 0 < ξ expresses strict positivity in that ordered field.",
+      "dependencies": "This clause uses the standard ordered real numbers and Lean’s existential quantifier over the real type.",
+      "hypotheses": "The conjunction 0 < ξ ∧ binds positivity to the selected witness. Its other conjunct imposes the condition for every natural index.",
+      "nonvacuity": "The witness domain contains positive real numbers such as 1, so positivity alone leaves a genuine existence condition to decide.",
+      "quantifiers": "The existential real witness comes before the universal natural index, so the same ξ must serve at every index.",
+      "scope_and_credit": "Vasilyev §5.5, p. 26, explicitly attributes both the positive-real definition and the existence question to Mahler [13].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an integer argument the fractional part equals zero. At an argument halfway between consecutive integers it equals 1/2.",
+      "clause": "fractional-part-definition",
+      "conclusion": "The let binding names the exact fractional part tested by the inequalities in the target, matching the README braces.",
+      "definitions": "Int.fract t is t minus its integer floor coerced to the reals. The floor is the greatest integer less than or equal to t.",
+      "dependencies": "The Mathlib floor library supplies Int.fract and the real imports supply the ordered real instances required for the target.",
+      "hypotheses": "The definition applies to the real geometric-progression term without an integrality or sign hypothesis on its argument.",
+      "nonvacuity": "The operation takes definite values on real inputs. For example its values at 1 and at 3/2 are respectively 0 and 1/2.",
+      "quantifiers": "For each index and the same chosen ξ, the fractional-part operation is applied to the resulting real term. The definition applies to every real argument.",
+      "scope_and_credit": "The README explains the standard fractional-part notation used in Vasilyev’s restatement of Mahler’s Z-number definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index set contains 0 and then every positive integer. At n = 0, the geometric term is ξ because the zero power is 1.",
+      "clause": "geometric-progression-every-index",
+      "conclusion": "For every such term f is constrained by 0 ≤ f and f < 1/2, which is the exact displayed pair of bounds.",
+      "definitions": "The real base ((3 : ℝ) / 2) is raised to n and then multiplied by ξ before taking Int.fract. The exponent applies to the base.",
+      "dependencies": "This formula uses real multiplication and division, natural powers, and Int.fract as imported from Mathlib.",
+      "hypotheses": "The term belongs to a progression with fixed ratio 3/2 and fixed positive initial multiplier. Each natural index is tested.",
+      "nonvacuity": "The index set contains 0 and 1. Testing both can change the outcome for a witness, as ξ = 1 yields fractional parts 0 and 1/2.",
+      "quantifiers": "The phrase for every n in the displayed nonnegative list maps to ∀ n : ℕ, underneath the single existential witness.",
+      "scope_and_credit": "The full progression condition appears in the definition Vasilyev restates in §5.5, p. 26, and credits to Mahler.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A fractional part of zero passes this interval test. A fractional part of exactly 1/2 fails because the upper bound is strict.",
+      "clause": "half-open-interval-and-zero-index",
+      "conclusion": "The inequalities preserve both endpoint conventions and apply to the initial term as well as all later terms.",
+      "definitions": "Membership in the half-open interval [0, 1/2) is represented by the conjunction of the weak lower and strict upper inequalities.",
+      "dependencies": "The ordered real comparisons interpret the bounds, and the natural-number type supplies the initial index 0.",
+      "hypotheses": "At each n : ℕ, the value tested is the fractional part of that indexed term. Positivity applies to the outer witness.",
+      "nonvacuity": "For each finite N, the witness 2^N makes the first N+1 terms integers, and the next term has fractional part exactly 1/2.",
+      "quantifiers": "The bounds are imposed at every natural index including time zero, with ξ fixed for all tests.",
+      "scope_and_credit": "These are the endpoints and indices of Mahler’s definition as restated on p. 26. Vasilyev discusses a variant with different endpoints on p. 27.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "77c31026f15d0c649d4853883b0e128bf1e15e4bef91cf4fa69f25d26e8c2463",
+  "repository": "lean4human/L4H-20261210-133733-BAAB-MahlerZNumberExistence",
+  "reviewer_operation": "site-review-4MvH3rgkFqiArC8gP_SIYJhuzTb872XjTuUAUKudfuc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening paragraph of Vasilyev’s §5.5, p. 26, supplies the whole requested proposition. The four clauses cover the positive-real witness, the meaning of the fractional-part braces, the real ratio raised to each natural-number index, and the exact endpoint conventions including index zero. The fixed target asserts existence of one witness for the whole progression. The counting bounds and the conditional chain-tail results occur as separate claims in the paper and leave this existence question open in the cited version.",
+  "source_digest": "11340190c794bd7131886f203640126b5484b7a83088ff99cf9cc2d90b4a226e",
+  "target_id": "proposition"
+}
