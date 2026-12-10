@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133733-BAAB-MahlerZNumberExistence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a positive real number $\\xi$ such that\n$$\n0\\le \\left\\{\\xi\\left(\\frac{3}{2}\\right)^n\\right\\}<\\frac{1}{2}\n\\qquad\\text{for every } n\\in\\{0,1,2,\\ldots\\}?\n$$",
+          "title": "Mahler’s Z-number problem",
+          "value": "The question asks whether a single positive multiplier can keep every term of the geometric progression in the lower half of the unit interval modulo one. Vasilyev connects that restriction to which residue classes can be avoided by orbits of the integer ceiling map."
+        },
+        "zh": {
+          "statement": "是否存在正实数 $\\xi$，使\n$$\n0\\le \\left\\{\\xi\\left(\\frac{3}{2}\\right)^n\\right\\}<\\frac{1}{2}\n\\qquad\\text{对每个 } n\\in\\{0,1,2,\\ldots\\}\\text{ 都成立？}\n$$",
+          "title": "马勒 Z-数存在性问题",
+          "value": "本题考察同一个正实数乘子能否把等比数列每一项的分数部分都限制在单位区间的下半区间。Vasilyev 将此限制与整数上取整映射的轨道能否避开特定剩余类联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kurt Mahler"
+        ],
+        "locator": "Mahler (1968), pp. 313–321, as cited in Vasilyev’s reference [13]. Exact restatement in Vasilyev §5.5, p. 26, opening paragraph.",
+        "path": "README.md",
+        "prior_credit": "Kurt Mahler posed the question in 1968. Vasilyev reports Mahler’s proof of at most one Z-number in each unit interval with integer left endpoint and an upper bound on the number of such intervals containing a Z-number. Vasilyev’s Proposition 5.13 and Corollary 5.14 give a conditional connection to the ceiling map.",
+        "revision": "68dba77eb72a549af77bcd158b335915bd35c90a",
+        "sha256": "11340190c794bd7131886f203640126b5484b7a83088ff99cf9cc2d90b4a226e"
+      },
+      "state": "preparing",
+      "target_digest": "f98ed1ed0d546b1f3a53a746080524406b0b0f62128dff6324533c785050d1b4"
+    }
+  }
 }
